@@ -1,0 +1,2100 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="kedai-kopi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workspace Kang Maell — Interactive Wallpaper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================
+       6 TEMA (4 REFERENSI + LATTE & ESPRESSO)
+       ===================================================== */
+    :root,
+    html[data-theme="kedai-kopi"] {
+      --bg-base: #33221a;
+      --bg-scene:
+        radial-gradient(circle at 24% 24%, rgba(214, 155, 102, 0.25), transparent 42%),
+        linear-gradient(180deg, #4b3124 0%, #2b1b14 54%, #1d120d 100%);
+      --card-bg: #faf3ea;
+      --card-soft: #f0e5d7;
+      --card-border: rgba(115, 76, 48, 0.14);
+      --hero-text: #fff8f0;
+      --hero-muted: rgba(255, 240, 224, 0.85);
+      --text-main: #2e2018;
+      --text-muted: #78604f;
+      --accent: #b86f3f;
+      --accent-soft: #f1dfcf;
+      --accent-text: #fffaf4;
+      --book-grad: linear-gradient(135deg, #c27e4b 0%, #7d4a27 100%);
+      --disc-grad: radial-gradient(circle at 35% 35%, #d69863, #6e3f21 72%);
+      --shadow: 0 12px 30px rgba(15, 8, 4, 0.28);
+      --ring-track: #e6d7c6;
+      --scroll-thumb: rgba(115, 76, 48, 0.28);
+      --pill-bg: rgba(0, 0, 0, 0.28);
+      --pill-border: rgba(255, 255, 255, 0.28);
+    }
+
+    html[data-theme="pantai-senja"] {
+      --bg-base: #442352;
+      --bg-scene:
+        radial-gradient(circle at 28% 36%, rgba(255, 226, 178, 0.82) 0%, rgba(242, 160, 130, 0.42) 18%, transparent 45%),
+        linear-gradient(180deg, #542e69 0%, #a55c7d 38%, #f0a783 56%, #412154 58%, #261233 100%);
+      --card-bg: #fdf5f5;
+      --card-soft: #f5e7ec;
+      --card-border: rgba(145, 74, 112, 0.14);
+      --hero-text: #fff7f9;
+      --hero-muted: rgba(255, 240, 246, 0.9);
+      --text-main: #352236;
+      --text-muted: #7e617c;
+      --accent: #d94c7a;
+      --accent-soft: #fae0e9;
+      --accent-text: #ffffff;
+      --book-grad: linear-gradient(135deg, #eb6a8b 0%, #c93b6b 100%);
+      --disc-grad: radial-gradient(circle at 35% 35%, #f79d7c, #d93e70 72%);
+      --shadow: 0 12px 30px rgba(32, 11, 46, 0.28);
+      --ring-track: #efdce4;
+      --scroll-thumb: rgba(145, 74, 112, 0.28);
+      --pill-bg: rgba(38, 18, 51, 0.42);
+      --pill-border: rgba(255, 240, 246, 0.35);
+    }
+
+    html[data-theme="perpustakaan"] {
+      --bg-base: #2d2219;
+      --bg-scene:
+        repeating-linear-gradient(90deg,
+          #4b3423 0px, #4b3423 18px,
+          #2c5942 18px, #2c5942 40px,
+          #7b3b2d 40px, #7b3b2d 58px,
+          #2e4661 58px, #2e4661 84px,
+          #8f6f3b 84px, #8f6f3b 104px,
+          #3e2b1d 104px, #3e2b1d 122px),
+        linear-gradient(180deg, rgba(20,14,10,0.52), rgba(20,14,10,0.68));
+      --card-bg: #f6f0e2;
+      --card-soft: #ebe3d0;
+      --card-border: rgba(65, 58, 42, 0.16);
+      --hero-text: #faf3e5;
+      --hero-muted: rgba(250, 243, 229, 0.88);
+      --text-main: #28241d;
+      --text-muted: #696050;
+      --accent: #2d704d;
+      --accent-soft: #d9eadf;
+      --accent-text: #ffffff;
+      --book-grad: linear-gradient(135deg, #4b8a64 0%, #275c3e 100%);
+      --disc-grad: radial-gradient(circle at 35% 35%, #b58d58, #2b6142 74%);
+      --shadow: 0 12px 30px rgba(15, 10, 6, 0.34);
+      --ring-track: #dfd6c1;
+      --scroll-thumb: rgba(65, 58, 42, 0.3);
+      --pill-bg: rgba(20, 14, 10, 0.45);
+      --pill-border: rgba(250, 243, 229, 0.32);
+    }
+
+    html[data-theme="islami-tenang"] {
+      --bg-base: #d8e9e4;
+      --bg-scene:
+        radial-gradient(circle at 22% 18%, rgba(255, 252, 235, 0.9), transparent 46%),
+        linear-gradient(180deg, #eef6f3 0%, #d2e6df 56%, #458276 56%, #31695e 100%);
+      --card-bg: #fbfcf9;
+      --card-soft: #edf3f0;
+      --card-border: rgba(45, 102, 91, 0.14);
+      --hero-text: #1b3832;
+      --hero-muted: #456860;
+      --text-main: #1f332e;
+      --text-muted: #58726b;
+      --accent: #2b7a6b;
+      --accent-soft: #d9ece8;
+      --accent-text: #ffffff;
+      --book-grad: linear-gradient(135deg, #c9b54f 0%, #2d7868 100%);
+      --disc-grad: radial-gradient(circle at 35% 35%, #c7b458, #25665a 74%);
+      --shadow: 0 12px 28px rgba(27, 66, 58, 0.16);
+      --ring-track: #dbe8e4;
+      --scroll-thumb: rgba(45, 102, 91, 0.28);
+      --pill-bg: rgba(255, 255, 255, 0.72);
+      --pill-border: rgba(45, 102, 91, 0.22);
+    }
+
+    /* TEMA 5: LATTE (Terang Hangat) */
+    html[data-theme="latte"] {
+      --bg-base: #f4ece3;
+      --bg-scene:
+        radial-gradient(circle at 75% 22%, rgba(182, 127, 82, 0.16), transparent 45%),
+        radial-gradient(circle at 20% 80%, rgba(226, 206, 185, 0.7), transparent 50%),
+        linear-gradient(180deg, #f7f0e8 0%, #efe5d8 100%);
+      --card-bg: rgba(255, 251, 246, 0.92);
+      --card-soft: #f2e8dc;
+      --card-border: rgba(94, 66, 48, 0.14);
+      --hero-text: #2e2119;
+      --hero-muted: #765f50;
+      --text-main: #2e2119;
+      --text-muted: #765f50;
+      --accent: #a4643b;
+      --accent-soft: #eadbc8;
+      --accent-text: #fffaf4;
+      --book-grad: linear-gradient(135deg, #b8784c 0%, #824a28 100%);
+      --disc-grad: radial-gradient(circle at 35% 35%, #c98f63, #7a4626 74%);
+      --shadow: 0 12px 28px rgba(82, 54, 35, 0.12);
+      --ring-track: #e6d8c7;
+      --scroll-thumb: rgba(94, 66, 48, 0.25);
+      --pill-bg: rgba(255, 255, 255, 0.75);
+      --pill-border: rgba(94, 66, 48, 0.2);
+    }
+
+    /* TEMA 6: ESPRESSO (Gelap Pekat) */
+    html[data-theme="espresso"] {
+      --bg-base: #1b1613;
+      --bg-scene:
+        radial-gradient(circle at 75% 22%, rgba(212, 163, 115, 0.14), transparent 45%),
+        radial-gradient(circle at 25% 82%, rgba(111, 78, 55, 0.18), transparent 50%),
+        linear-gradient(180deg, #211a16 0%, #16110e 100%);
+      --card-bg: rgba(34, 27, 23, 0.94);
+      --card-soft: #2e241e;
+      --card-border: rgba(235, 214, 192, 0.14);
+      --hero-text: #f5ebe0;
+      --hero-muted: #c2b2a3;
+      --text-main: #f5ebe0;
+      --text-muted: #c2b2a3;
+      --accent: #d4a373;
+      --accent-soft: #3b2d24;
+      --accent-text: #1c1410;
+      --book-grad: linear-gradient(135deg, #9c6a43 0%, #4d3221 100%);
+      --disc-grad: radial-gradient(circle at 35% 35%, #e3b88d, #5c3a24 74%);
+      --shadow: 0 16px 38px rgba(0, 0, 0, 0.44);
+      --ring-track: #3e3128;
+      --scroll-thumb: rgba(212, 163, 115, 0.35);
+      --pill-bg: rgba(255, 255, 255, 0.08);
+      --pill-border: rgba(235, 214, 192, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* Custom Scrollbar Tipis & Menyatu */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      transition: background-color 0.35s ease, color 0.3s ease;
+    }
+
+    .scene {
+      width: 100%;
+      height: 100vh;
+      background: var(--bg-scene);
+      overflow: hidden;
+    }
+
+    .dashboard {
+      width: 69%;
+      height: 96%;
+      margin-left: 29.5%;
+      margin-right: 1.5%;
+      margin-top: 1%;
+      margin-bottom: 3%;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .scene-decor {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    html[data-theme="islami-tenang"] .scene-decor::before {
+      content: "";
+      position: absolute;
+      left: 34%;
+      top: 10%;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: rgba(255, 224, 150, 0.25);
+      box-shadow: 0 0 40px rgba(255, 214, 120, 0.35);
+    }
+
+    /* Layout Utama: 2 Baris */
+    .row-top {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.42fr 0.9fr 1.38fr;
+      gap: 16px;
+      height: 40%;
+      min-height: 228px;
+    }
+
+    /* Proporsi baris bawah (5 kolom: To-do, Catatan, Jurnal, Pomodoro, Murottal) */
+    .row-bottom {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.04fr 0.86fr 0.78fr 0.96fr 1.08fr;
+      gap: 13px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    /* Hero Kiri Atas */
+    .hero-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 8px 10px 6px 8px;
+      color: var(--hero-text);
+    }
+
+    .hero-greeting { font-size: 16px; font-weight: 600; opacity: 0.95; }
+
+    .hero-clock-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 4px 0;
+    }
+
+    .hero-time {
+      font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+      font-size: clamp(48px, 5.2vw, 84px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-sec {
+      font-size: clamp(18px, 1.8vw, 24px);
+      font-weight: 700;
+      opacity: 0.86;
+      margin-top: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-date { font-size: 14.5px; font-weight: 600; margin-top: 4px; }
+    .hero-quote { font-size: 12.5px; font-style: italic; color: var(--hero-muted); margin-top: 4px; }
+
+    .theme-dock {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .theme-pill {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--pill-border);
+      background: var(--pill-bg);
+      color: var(--hero-text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-pill:hover { transform: translateY(-1px); }
+    .theme-pill.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+
+    /* Card Umum */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      min-height: 0;
+      overflow: hidden;
+      transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.25s ease;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--card-border);
+      flex-shrink: 0;
+    }
+
+    .card-title {
+      font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .muted { color: var(--text-muted); font-size: 11px; }
+    button, input, textarea, select { font-family: inherit; color: var(--text-main); }
+
+    .btn {
+      border: 1px solid var(--card-border);
+      background: var(--card-soft);
+      color: var(--text-main);
+      border-radius: 9px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-accent { background: var(--accent); color: var(--accent-text); border-color: transparent; }
+
+    .btn-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .input {
+      background: var(--card-soft);
+      border: 1px solid var(--card-border);
+      border-radius: 9px;
+      padding: 5px 8px;
+      font-size: 11.5px;
+      outline: none;
+      width: 100%;
+    }
+
+    .scroll { flex: 1; overflow-y: auto; min-height: 0; padding-right: 3px; }
+
+    /* Cuaca */
+    .weather-city-btn {
+      background: transparent;
+      border: none;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      border-bottom: 1px dashed transparent;
+    }
+    .weather-city-btn:hover { border-bottom-color: var(--accent); }
+    .city-edit-form { display: none; gap: 4px; margin-bottom: 6px; flex-shrink: 0; }
+    .city-edit-form.open { display: flex; }
+    .weather-main { display: flex; align-items: center; gap: 10px; margin: 2px 0; }
+    .weather-icon { font-size: 32px; line-height: 1; }
+    .weather-temp { font-family: "Outfit", "Plus Jakarta Sans", sans-serif; font-size: 36px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
+    .weather-desc { font-size: 13px; font-weight: 600; }
+    .weather-forecast { margin-top: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .fc-box { background: var(--card-soft); border: 1px solid var(--card-border); border-radius: 12px; padding: 7px 4px; text-align: center; font-size: 10.5px; display: flex; flex-direction: column; gap: 2px; }
+
+    /* Kalender & Agenda per Tanggal */
+    .cal-split { flex: 1; display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 10px; min-height: 0; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; font-size: 10px; margin-top: 2px; align-content: start; }
+    .cal-wk { font-weight: 700; color: var(--text-muted); padding: 2px 0; }
+    .cal-day { padding: 4px 0; border-radius: 6px; font-variant-numeric: tabular-nums; cursor: pointer; position: relative; }
+    .cal-day:hover:not(.muted) { background: var(--accent-soft); }
+    .cal-day.muted { opacity: 0.3; cursor: default; }
+    .cal-day.today { border: 1px solid var(--accent); font-weight: 700; }
+    .cal-day.selected { background: var(--accent); color: var(--accent-text); font-weight: 700; }
+    .cal-day.has-dot::after {
+      content: "";
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .cal-day.selected.has-dot::after { background: var(--accent-text); }
+
+    .agenda-col { display: flex; flex-direction: column; gap: 6px; min-height: 0; border-left: 1px solid var(--card-border); padding-left: 10px; }
+    .agenda-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0; }
+    .agenda-item { background: var(--card-soft); border: 1px solid var(--card-border); border-radius: 8px; padding: 6px 8px; font-size: 11.5px; line-height: 1.35; display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; word-break: break-word; }
+    .agenda-time { font-weight: 700; color: var(--accent); margin-right: 5px; white-space: nowrap; }
+    .agenda-form { display: none; grid-template-columns: 52px 1fr auto; gap: 5px; margin-top: auto; flex-shrink: 0; }
+    .agenda-form.open { display: grid; }
+    .agenda-form .input { padding: 5px 7px; font-size: 11px; }
+
+    /* To-Do */
+    .filter-tabs { display: flex; gap: 5px; margin-bottom: 8px; flex-shrink: 0; }
+    .tab-pill { padding: 3px 8px; border-radius: 99px; font-size: 10.5px; font-weight: 600; border: none; background: var(--card-soft); color: var(--text-muted); cursor: pointer; }
+    .tab-pill.active { background: var(--accent); color: var(--accent-text); }
+    .todo-item { display: flex; align-items: center; gap: 8px; background: var(--card-soft); border: 1px solid var(--card-border); border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; font-size: 11.5px; }
+    .todo-item.done span { text-decoration: line-through; color: var(--text-muted); }
+    .todo-item span { flex: 1; min-width: 0; word-break: break-word; }
+    .todo-form { display: flex; gap: 5px; margin-top: 7px; flex-shrink: 0; }
+
+    /* Catatan Pastel */
+    .sticky-card { border-radius: 12px; padding: 9px 10px; margin-bottom: 8px; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .sticky-card.c0 { background: #fff3b0; color: #3a3114; }
+    .sticky-card.c1 { background: #ccf2c2; color: #1f3b19; }
+    .sticky-card.c2 { background: #ffd1df; color: #471c2b; }
+    .sticky-card textarea { font-family: "Caveat", cursive; width: 100%; background: transparent; border: none; resize: none; outline: none; font-size: 17px; line-height: 1.25; color: inherit; min-height: 44px; }
+
+    /* Jurnal */
+    .journal-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 4px 6px; min-height: 0; }
+    .book-btn {
+      width: 96px;
+      height: 120px;
+      border: none;
+      border-radius: 10px 14px 14px 10px;
+      background: var(--book-grad);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: inset 9px 0 0 rgba(0,0,0,0.16), 0 10px 20px rgba(0,0,0,0.18);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .book-btn:hover { transform: translateY(-4px) rotateY(-12deg); box-shadow: inset 9px 0 0 rgba(0,0,0,0.2), 6px 14px 24px rgba(0,0,0,0.22); }
+
+    /* Pomodoro (Dirapikan agar tidak terpotong) */
+    .pomo-layout {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 0;
+      width: 100%;
+    }
+    .ring-wrap {
+      position: relative;
+      width: clamp(96px, 9.5vw, 122px);
+      height: clamp(96px, 9.5vw, 122px);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ring-wrap svg { position: absolute; inset: 0; transform: rotate(-90deg); width: 100%; height: 100%; }
+    .ring-text { text-align: center; }
+    .ring-time { font-family: "Outfit", "Plus Jakarta Sans", sans-serif; font-size: clamp(19px, 1.8vw, 24px); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+    .ring-sub { font-size: 10px; color: var(--text-muted); margin-top: 3px; }
+    .pomo-side { width: 100%; display: flex; flex-direction: column; gap: 7px; }
+    .pomo-actions { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 5px; width: 100%; }
+    .pomo-actions .btn { padding: 5px 4px; font-size: 10.5px; text-align: center; white-space: nowrap; }
+    .pomo-settings { display: none; grid-template-columns: 1fr 1fr auto; gap: 5px; width: 100%; align-items: center; }
+    .pomo-settings.open { display: grid; }
+    .pomo-settings .input { padding: 4px 6px; font-size: 10.5px; text-align: center; }
+    .pomo-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+    .stat-box { background: var(--card-soft); border-radius: 9px; padding: 5px; text-align: center; }
+    .stat-val { font-size: 14px; font-weight: 800; line-height: 1.1; }
+    .stat-lbl { font-size: 9.5px; color: var(--text-muted); }
+
+    /* Murottal */
+    .murottal-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; width: 100%; min-width: 0; }
+    .vinyl { width: 66px; height: 66px; border-radius: 50%; background: var(--disc-grad); display: flex; align-items: center; justify-content: center; box-shadow: 0 7px 16px rgba(0,0,0,0.16); flex-shrink: 0; }
+    .vinyl.spinning { animation: spin 7s linear infinite; }
+    .vinyl-hole { width: 16px; height: 16px; border-radius: 50%; background: var(--card-bg); }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .track-title {
+      font-size: 12px;
+      font-weight: 700;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding: 0 2px;
+    }
+    .track-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .murottal-controls { display: flex; align-items: center; gap: 6px; }
+    .murottal-foot { width: 100%; display: flex; flex-direction: column; gap: 5px; margin-top: auto; flex-shrink: 0; }
+    .url-row { display: flex; gap: 4px; width: 100%; }
+    .url-row .input { font-size: 10.5px; padding: 4px 6px; }
+    .murottal-mode-tabs { display: flex; gap: 4px; flex-shrink: 0; }
+    .murottal-mode-tabs .tab-pill { padding: 3px 9px; font-size: 10px; white-space: nowrap; }
+    .web-player-wrap {
+      flex: 1;
+      width: 100%;
+      min-height: 120px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+      background: var(--card-soft);
+      display: none;
+      flex-direction: column;
+      margin-bottom: 8px;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .web-player-wrap.active { display: flex; }
+    .web-player-frame {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: none;
+      background: #fff;
+    }
+    .murottal-center.hidden { display: none; }
+
+    /* =====================================================
+       OVERLAY JURNAL 3D HARDCOVER — DI DALAM .dashboard
+       ===================================================== */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 40;
+      background: rgba(15, 10, 18, 0.55);
+      backdrop-filter: blur(5px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      border-radius: 16px;
+      opacity: 0;
+      pointer-events: none;
+      perspective: 2200px;
+      transition: opacity 0.35s ease;
+    }
+    .overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Wrapper Posisi Buku (geser ke kiri saat tertutup, tepat di tengah saat terbuka) */
+    .book-stage {
+      width: 96%;
+      max-width: 860px;
+      height: 88%;
+      max-height: 540px;
+      position: relative;
+      transform-style: preserve-3d;
+      transform: translateX(-25%) scale(0.82);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .overlay.open .book-stage {
+      transform: translateX(0) scale(1);
+    }
+
+    /* Pita Pembatas Buku */
+    .book-ribbon {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 14px;
+      height: 92px;
+      margin-left: -7px;
+      background: linear-gradient(180deg, #b9384a 0%, #8f2233 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      z-index: 12;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-10px);
+      transition: opacity 0.35s ease 0.4s, transform 0.45s ease 0.4s;
+    }
+    .overlay.open .book-ribbon {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Sampul Depan 3D (Berputar ke kiri -180deg membuka buku) */
+    .book-front-cover {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 50%;
+      height: 100%;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      transform: rotateY(0deg);
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 10;
+      pointer-events: none;
+    }
+    .overlay.open .book-front-cover {
+      transform: rotateY(-180deg);
+    }
+
+    .cover-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 6px 18px 18px 6px;
+    }
+
+    /* Sisi Luar Sampul Depan */
+    .cover-outer {
+      background: var(--book-grad);
+      box-shadow:
+        inset 12px 0 0 rgba(0, 0, 0, 0.22),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.14),
+        14px 18px 34px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #fff8ee;
+      padding: 24px;
+      text-align: center;
+      gap: 8px;
+    }
+    .cover-outer-title {
+      font-family: "Caveat", cursive;
+      font-size: 42px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+    }
+    .cover-outer-year {
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.85;
+      letter-spacing: 0.18em;
+    }
+
+    /* Sisi Dalam Sampul Depan (Halaman Kiri Dalam) */
+    .cover-inner {
+      transform: rotateY(180deg);
+      border-radius: 18px 6px 6px 18px;
+      background: var(--book-grad);
+      padding: 10px 0 10px 12px;
+      box-shadow: -10px 16px 34px rgba(0, 0, 0, 0.36);
+      pointer-events: auto;
+    }
+
+    /* Sampul Belakang (Halaman Kanan Dalam) */
+    .book-back-cover {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 50%;
+      height: 100%;
+      border-radius: 6px 18px 18px 6px;
+      background: var(--book-grad);
+      padding: 10px 12px 10px 0;
+      box-shadow: 12px 16px 34px rgba(0, 0, 0, 0.36);
+      z-index: 5;
+    }
+
+    /* Halaman Kertas Kiri & Kanan dengan Efek Tumpukan Kertas */
+    .book-page-left,
+    .book-page-right {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px 18px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .book-page-left {
+      background:
+        linear-gradient(90deg, #ede5d8 0%, #faf5ec 18%, #fdfaf3 88%, #dfd5c5 100%);
+      color: #2e241d;
+      border-radius: 10px 2px 2px 10px;
+      box-shadow:
+        -3px 0 0 #e6ddd0,
+        -6px 0 0 #d5cbbd,
+        inset -16px 0 24px rgba(60, 40, 20, 0.14);
+    }
+
+    .book-page-right {
+      background:
+        linear-gradient(90deg, #dfd5c5 0%, #fdfaf3 12%, #fffcf6 88%, #ede5d8 100%);
+      color: #2e241d;
+      border-radius: 2px 10px 10px 2px;
+      box-shadow:
+        3px 0 0 #e6ddd0,
+        6px 0 0 #d5cbbd,
+        inset 16px 0 24px rgba(60, 40, 20, 0.14);
+    }
+
+    /* Garis Punggung Buku Tengah */
+    .book-spine-shadow {
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      left: 50%;
+      width: 2px;
+      margin-left: -1px;
+      background: rgba(50, 32, 18, 0.35);
+      box-shadow: 0 0 18px 6px rgba(40, 24, 12, 0.22);
+      z-index: 11;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease 0.3s;
+    }
+    .overlay.open .book-spine-shadow {
+      opacity: 1;
+    }
+
+    /* Penyesuaian Input & Teks di Atas Kertas Hangat */
+    .book-page-left .card-title,
+    .book-page-right .card-title { color: #2e241d; }
+    .book-page-left .input,
+    .book-page-right .input {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(88, 64, 44, 0.2);
+      color: #2e241d;
+    }
+    .book-page-left .btn,
+    .book-page-right .btn {
+      background: rgba(235, 224, 208, 0.85);
+      border-color: rgba(88, 64, 44, 0.2);
+      color: #2e241d;
+    }
+    .book-page-left .btn-accent,
+    .book-page-right .btn-accent {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+
+    .slot-item {
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.65);
+      cursor: pointer;
+      font-size: 12px;
+      margin-bottom: 5px;
+      border: 1px solid rgba(88, 64, 44, 0.16);
+      color: #2e241d;
+    }
+    .slot-item.active {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: transparent;
+      font-weight: 600;
+    }
+
+    /* Kertas Bergaris di Halaman Kanan */
+    .editor-area {
+      font-family: "Caveat", cursive;
+      flex: 1;
+      width: 100%;
+      resize: none;
+      border: 1px solid rgba(88, 64, 44, 0.16);
+      border-radius: 8px;
+      background: repeating-linear-gradient(
+        transparent,
+        transparent 27px,
+        rgba(120, 92, 66, 0.18) 27px,
+        rgba(120, 92, 66, 0.18) 28px
+      ), rgba(255, 252, 246, 0.6);
+      background-attachment: local;
+      padding: 2px 12px;
+      font-size: 21px;
+      line-height: 28px;
+      color: #2e241d;
+      outline: none;
+    }
+    .save-badge { font-size: 10.5px; color: #7a6452; white-space: nowrap; }
+
+    /* Modal Pop-up Sederhana untuk Agenda & Catatan */
+    .modal-card {
+      width: 92%;
+      max-width: 440px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      color: var(--text-main);
+    }
+    .modal-card .card-head { margin-bottom: 0; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+    .note-preview {
+      font-family: "Caveat", cursive;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      font-size: 17px;
+      line-height: 1.25;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      cursor: pointer;
+      word-break: break-word;
+    }
+    .note-preview.c0 { background: #fff3b0; color: #3a3114; }
+    .note-preview.c1 { background: #ccf2c2; color: #1f3b19; }
+    .note-preview.c2 { background: #ffd1df; color: #471c2b; }
+    .note-preview-foot { display: flex; justify-content: flex-end; }
+    .note-preview-del { border: none; background: transparent; font-size: 10px; opacity: 0.7; cursor: pointer; color: inherit; }
+    .note-preview-del:hover { opacity: 1; text-decoration: underline; }
+    .web-status-hint {
+      font-size: 9.5px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.25;
+      padding: 0 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="scene-decor" aria-hidden="true"></div>
+    <div class="dashboard">
+
+    <header class="row-top">
+      <div class="hero-panel">
+        <div>
+          <div class="hero-greeting" id="greetingText">Selamat malam, Kang Maell</div>
+          <div class="hero-clock-row">
+            <div class="hero-time" id="clockTime">21:00</div>
+            <div class="hero-sec" id="clockSec">00</div>
+          </div>
+          <div class="hero-date" id="clockDate">—</div>
+          <div class="hero-quote" id="themeQuote">"Seduh pelan, kerjakan satu-satu."</div>
+        </div>
+
+        <div class="theme-dock">
+          <button class="theme-pill" id="openSettingsBtn" type="button">⚙ Tema & Data</button>
+          <input type="file" id="restoreFileInput" accept=".json,application/json" hidden />
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <button class="weather-city-btn" id="weatherCityBtn" title="Klik untuk ganti kota">Sukoharjo</button>
+          </div>
+          <button class="btn btn-circle" id="weatherRefreshBtn" title="Muat ulang cuaca">↻</button>
+        </div>
+        <form class="city-edit-form" id="cityEditForm">
+          <input type="text" class="input" id="cityInput" placeholder="Nama kota..." />
+          <button class="btn btn-accent" type="submit">OK</button>
+        </form>
+        <div class="weather-main">
+          <div class="weather-icon" id="weatherIcon">⛅</div>
+          <div class="weather-temp" id="weatherTemp">27°</div>
+        </div>
+        <div class="weather-desc" id="weatherDesc">Cerah berawan</div>
+        <div class="muted" id="weatherMeta">Data Open-Meteo</div>
+        <div class="weather-forecast" id="weatherForecast">
+          <div class="fc-box"><div>Jum</div><div>☀️</div><div>30°/23°</div></div>
+          <div class="fc-box"><div>Sab</div><div>🌧️</div><div>28°/22°</div></div>
+          <div class="fc-box"><div>Min</div><div>⛅</div><div>31°/24°</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">Kalender</div>
+          <div style="display:flex;gap:4px;align-items:center;">
+            <button class="btn" id="calPrev">‹</button>
+            <span class="muted" id="calMonthLabel" style="min-width:74px;text-align:center;font-weight:700;">—</span>
+            <button class="btn" id="calNext">›</button>
+          </div>
+        </div>
+        <div class="cal-split">
+          <div class="cal-grid" id="calGrid"></div>
+          <div class="agenda-col">
+            <div class="agenda-head">
+              <div class="muted" style="font-weight:700;" id="agendaDateLabel">Hari ini</div>
+              <button class="btn btn-accent" type="button" id="openAgendaModalBtn" style="padding:3px 8px;font-size:10px;">+ Agenda</button>
+            </div>
+            <div class="scroll" id="agendaList"></div>
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main class="row-bottom">
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">To-do <span class="muted" id="todoActiveCount">0 aktif</span></div>
+        </div>
+        <div class="filter-tabs">
+          <button class="tab-pill active" data-filter="active">Aktif</button>
+          <button class="tab-pill" data-filter="all">Semua</button>
+          <button class="tab-pill" data-filter="done">Selesai</button>
+        </div>
+        <div class="scroll" id="todoList"></div>
+        <form class="todo-form" id="todoForm">
+          <input type="text" class="input" id="todoInput" placeholder="Tambah tugas..." />
+          <button class="btn btn-accent btn-circle" type="submit">+</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">Catatan</div>
+          <button class="btn btn-accent" type="button" id="openNoteModalBtn" style="padding:3px 8px;font-size:10px;">+ Catatan</button>
+        </div>
+        <div class="scroll" id="notesList"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">Jurnal</div>
+        </div>
+        <div class="journal-center">
+          <button class="book-btn" id="openJournalBtn">Jurnal<br/><span style="font-size:11px;font-weight:500;opacity:0.85;">2026</span></button>
+          <div class="muted" id="journalCountLabel">0 lembar catatan</div>
+          <div style="font-size:11.5px;font-weight:600;max-width:180px;line-height:1.4;color:var(--text-main);">Apa target kecilmu untuk besok?</div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">Pomodoro</div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span class="muted" id="pomoStatusText">Siap</span>
+            <button class="btn btn-circle" id="togglePomoCfgBtn" type="button" title="Atur durasi" style="width:22px;height:22px;font-size:11px;">⚙</button>
+          </div>
+        </div>
+        <div class="pomo-layout">
+          <div class="ring-wrap">
+            <svg viewBox="0 0 146 146">
+              <circle cx="73" cy="73" r="64" fill="none" stroke="var(--ring-track)" stroke-width="9" />
+              <circle id="pomoRing" cx="73" cy="73" r="64" fill="none" stroke="var(--accent)" stroke-width="9"
+                stroke-linecap="round" stroke-dasharray="402.12" stroke-dashoffset="0" />
+            </svg>
+            <div class="ring-text">
+              <div class="ring-time" id="pomoDisplay">25:00</div>
+              <div class="ring-sub" id="pomoPhaseLabel">Fokus</div>
+            </div>
+          </div>
+          <div class="pomo-side">
+            <div class="pomo-actions">
+              <button class="btn btn-accent" id="pomoStartBtn">▶ Mulai</button>
+              <button class="btn" id="pomoResetBtn">Ulang</button>
+              <button class="btn" id="pomoSkipBtn">Lewati</button>
+            </div>
+            <div class="pomo-settings" title="Atur durasi Fokus & Istirahat (menit)">
+              <input type="number" class="input" id="pomoFocusInput" min="1" max="120" value="25" placeholder="Fokus" />
+              <input type="number" class="input" id="pomoBreakInput" min="1" max="60" value="5" placeholder="Istirahat" />
+              <button class="btn" type="button" id="pomoApplyBtn" style="padding:4px 8px;">Set</button>
+            </div>
+            <div class="pomo-stats">
+              <div class="stat-box"><div class="stat-val" id="pomoSessions">0</div><div class="stat-lbl">Sesi</div></div>
+              <div class="stat-box"><div class="stat-val" id="pomoMinutes">0</div><div class="stat-lbl">Menit</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title">Murottal</div>
+          <div class="murottal-mode-tabs">
+            <button class="tab-pill active" id="modeAudioBtn" type="button">Audio</button>
+            <button class="tab-pill" id="modeWebBtn" type="button">Web</button>
+          </div>
+        </div>
+        <div class="murottal-center" id="murottalAudioView">
+          <div class="vinyl" id="vinylDisc"><div class="vinyl-hole"></div></div>
+          <div class="track-title" id="trackTitle" title="Tidak ada audio yang diputar">Belum ada audio</div>
+          <div class="track-sub" id="trackSub">Lokal / Link Stream</div>
+          <div class="murottal-controls">
+            <button class="btn btn-circle" id="loopBtn" title="Ulangi (Loop)">↻</button>
+            <button class="btn btn-accent btn-circle" id="playBtn" style="width:34px;height:34px;" title="Putar / Jeda">▶</button>
+            <button class="btn btn-circle" id="pickAudioBtn" title="Pilih file audio lokal (MP3/OGG/M4A)">+</button>
+            <input type="file" id="audioFileInput" accept="audio/*" hidden />
+          </div>
+        </div>
+        <div class="web-player-wrap" id="murottalWebView">
+          <iframe class="web-player-frame" id="webPlayerFrame" title="Web Pemutar Radio/Murottal" allow="autoplay *; encrypted-media *; picture-in-picture *"></iframe>
+
+        </div>
+        <div class="murottal-foot">
+          <form class="url-row" id="streamForm">
+            <input type="url" class="input" id="streamUrlInput" placeholder="Tempel URL audio / web..." />
+            <button class="btn" type="submit" title="Putar URL" style="padding:4px 7px;">Go</button>
+          </form>
+          <input type="range" id="volSlider" min="0" max="1" step="0.02" value="0.5" style="width:100%;accent-color:var(--accent);" />
+        </div>
+      </section>
+    </main>
+
+    <!-- Overlay Jurnal Buku 3D Hardcover (Di dalam .dashboard) -->
+    <div class="overlay" id="journalOverlay" aria-hidden="true">
+      <div class="book-stage">
+        <div class="book-ribbon" aria-hidden="true"></div>
+        <div class="book-spine-shadow" aria-hidden="true"></div>
+
+        <!-- Sampul Depan 3D + Halaman Kiri Dalam -->
+        <div class="book-front-cover">
+          <div class="cover-face cover-outer">
+            <div class="cover-outer-title">Jurnal</div>
+            <div class="cover-outer-year">2026</div>
+          </div>
+          <div class="cover-face cover-inner">
+            <aside class="book-page-left">
+              <div class="card-head" style="margin-bottom:0;">
+                <span class="card-title">Slot Jurnal</span>
+                <button class="btn btn-accent" id="addSlotBtn">+ Slot</button>
+              </div>
+              <input type="date" class="input" id="journalDateInput" />
+              <div class="scroll" id="slotList"></div>
+              <button class="btn" id="closeJournalBtn">Tutup Buku (ESC)</button>
+            </aside>
+          </div>
+        </div>
+
+        <!-- Sampul Belakang + Halaman Kanan Dalam -->
+        <div class="book-back-cover">
+          <section class="book-page-right">
+            <div class="card-head" style="margin-bottom:0;">
+              <input type="text" class="input" id="slotTitleInput" placeholder="Judul slot..." style="font-family:'Caveat',cursive;font-size:21px;font-weight:700;" />
+              <span class="save-badge" id="journalSaveStatus">Tersimpan</span>
+              <button class="btn" id="deleteSlotBtn">Hapus</button>
+            </div>
+            <textarea class="editor-area" id="slotBodyInput" placeholder="Tulis catatan harianmu di sini..."></textarea>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- Overlay Input Agenda Baru -->
+    <div class="overlay" id="agendaOverlay" aria-hidden="true">
+      <div class="modal-card">
+        <div class="card-head">
+          <div class="card-title">Tambah Agenda</div>
+          <button class="btn" type="button" id="closeAgendaModalBtn">Tutup</button>
+        </div>
+        <form id="agendaModalForm" style="display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <div class="muted" style="margin-bottom:4px;font-weight:600;">Tanggal</div>
+            <input type="date" class="input" id="agendaModalDate" />
+          </div>
+          <div>
+            <div class="muted" style="margin-bottom:4px;font-weight:600;">Jam</div>
+            <input type="time" class="input" id="agendaModalTime" value="09:00" />
+          </div>
+          <div>
+            <div class="muted" style="margin-bottom:4px;font-weight:600;">Isi Agenda</div>
+            <input type="text" class="input" id="agendaModalText" placeholder="Contoh: Meeting proyek / Belajar koding..." required />
+          </div>
+          <div class="modal-actions">
+            <button class="btn" type="button" id="cancelAgendaModalBtn">Batal</button>
+            <button class="btn btn-accent" type="submit">Simpan Agenda</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Overlay Input Catatan Baru -->
+    <div class="overlay" id="noteOverlay" aria-hidden="true">
+      <div class="modal-card">
+        <div class="card-head">
+          <div class="card-title">Catatan Baru</div>
+          <button class="btn" type="button" id="closeNoteModalBtn">Tutup</button>
+        </div>
+        <form id="noteModalForm" style="display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <div class="muted" style="margin-bottom:4px;font-weight:600;">Isi Catatan</div>
+            <textarea class="input" id="noteModalText" rows="5" placeholder="Tulis catatan atau ide pentingmu di sini..." style="font-family:'Caveat',cursive;font-size:21px;resize:vertical;line-height:1.3;" required></textarea>
+          </div>
+          <div class="modal-actions">
+            <button class="btn" type="button" id="cancelNoteModalBtn">Batal</button>
+            <button class="btn btn-accent" type="submit">Simpan Catatan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+
+    <!-- Overlay Pengaturan Tema & Data (Backup/Restore) -->
+    <div class="overlay" id="settingsOverlay" aria-hidden="true">
+      <div class="modal-card" style="max-width:400px;">
+        <div class="card-head">
+          <div class="card-title">Tema & Data</div>
+          <button class="btn" type="button" id="closeSettingsBtn">Tutup</button>
+        </div>
+        <div>
+          <div class="muted" style="margin-bottom:8px;font-weight:600;">Pilih Tema Tampilan</div>
+          <div style="display:grid;grid-template-columns:repeat(2, 1fr);gap:8px;">
+            <button class="btn" data-theme-btn="kedai-kopi" type="button">Kedai Kopi</button>
+            <button class="btn" data-theme-btn="pantai-senja" type="button">Pantai Senja</button>
+            <button class="btn" data-theme-btn="perpustakaan" type="button">Perpustakaan</button>
+            <button class="btn" data-theme-btn="islami-tenang" type="button">Islami Tenang</button>
+            <button class="btn" data-theme-btn="latte" type="button">Latte</button>
+            <button class="btn" data-theme-btn="espresso" type="button">Espresso</button>
+          </div>
+        </div>
+        <div style="border-top:1px solid var(--card-border);padding-top:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <div class="muted" style="font-weight:600;">Cadangkan & Pulihkan Data</div>
+            <span id="storageStatusBadge" class="muted" style="font-size:10px;padding:2px 6px;border-radius:6px;background:var(--card-soft);">Memeriksa...</span>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+            <button class="btn btn-accent" id="backupDataBtn" type="button">Unduh File (.json)</button>
+            <button class="btn" id="restoreDataBtn" type="button">Pilih File (.json)</button>
+          </div>
+          <div class="muted" style="font-size:10px;margin-bottom:4px;">Jika unduhan diblokir Lively, gunakan <b>Salin / Tempel Kode</b> di bawah:</div>
+          <textarea class="input" id="backupJsonArea" rows="4" placeholder="Klik 'Tampilkan Kode' untuk backup, atau tempel kode backup di sini lalu klik 'Pulihkan Kode'..." style="font-family:monospace;font-size:10px;resize:vertical;line-height:1.3;margin-bottom:6px;"></textarea>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;">
+            <button class="btn" id="showBackupCodeBtn" type="button">Tampilkan Kode</button>
+            <button class="btn" id="copyBackupCodeBtn" type="button">Salin Kode</button>
+            <button class="btn btn-accent" id="applyBackupCodeBtn" type="button">Pulihkan Kode</button>
+          </div>
+          <div id="backupFeedback" class="muted" style="font-size:10px;margin-top:6px;text-align:center;min-height:14px;"></div>
+        </div>
+      </div>
+    </div>
+
+    </div>
+  </div>
+
+  <audio id="audioEl" preload="none"></audio>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const mem = {};
+      let lsAvailable = false;
+      try {
+        const testKey = "__km_test__";
+        localStorage.setItem(testKey, "1");
+        localStorage.removeItem(testKey);
+        lsAvailable = true;
+      } catch {
+        lsAvailable = false;
+      }
+
+      // IndexedDB fallback/mirror agar data lebih tahan di WebView2/Lively
+      const IDB_NAME = "km_wallpaper_db";
+      const IDB_STORE = "kv";
+      let idbPromise = null;
+      function openIDB() {
+        if (idbPromise) return idbPromise;
+        idbPromise = new Promise((resolve) => {
+          try {
+            if (!window.indexedDB) return resolve(null);
+            const req = indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) {
+                db.createObjectStore(IDB_STORE);
+              }
+            };
+            req.onsuccess = (e) => resolve(e.target.result);
+            req.onerror = () => resolve(null);
+          } catch {
+            resolve(null);
+          }
+        });
+        return idbPromise;
+      }
+      function idbSet(k, v) {
+        openIDB().then((db) => {
+          if (!db) return;
+          try {
+            const tx = db.transaction(IDB_STORE, "readwrite");
+            tx.objectStore(IDB_STORE).put(v, k);
+          } catch {}
+        });
+      }
+
+      const getData = (k, fb) => {
+        if (mem[k] !== undefined) return mem[k];
+        if (lsAvailable) {
+          try {
+            const r = localStorage.getItem(k);
+            if (r !== null) {
+              const parsed = JSON.parse(r);
+              mem[k] = parsed;
+              return parsed;
+            }
+          } catch {}
+        }
+        return fb;
+      };
+      const setData = (k, v) => {
+        mem[k] = v;
+        if (lsAvailable) {
+          try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+        }
+        idbSet(k, v);
+      };
+      const dateKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+      const todayKey = () => dateKey(new Date());
+
+      /* ===== 6 TEMA ===== */
+      const QUOTES = {
+        "pantai-senja": "\"Tutup hari dengan tenang, besok kita lanjut.\"",
+        "perpustakaan": "\"Satu halaman hari ini, satu bab bulan depan.\"",
+        "kedai-kopi": "\"Seduh pelan, kerjakan satu-satu.\"",
+        "islami-tenang": "\"Bismillah, semoga hari ini berkah.\"",
+        "latte": "\"Hangat, ringan, dan fokus pada satu hal.\"",
+        "espresso": "\"Hening, pekat, dan selesaikan yang utama.\""
+      };
+
+      function applyTheme(t) {
+        const valid = QUOTES[t] ? t : "kedai-kopi";
+        document.documentElement.setAttribute("data-theme", valid);
+        document.getElementById("themeQuote").textContent = QUOTES[valid];
+        document.querySelectorAll("[data-theme-btn]").forEach(btn => {
+          const isAct = btn.dataset.themeBtn === valid;
+          btn.classList.toggle("active", isAct);
+          btn.classList.toggle("btn-accent", isAct);
+        });
+        setData("km_theme_v2", valid);
+      }
+
+      document.querySelectorAll("[data-theme-btn]").forEach(btn => {
+        btn.addEventListener("click", () => applyTheme(btn.dataset.themeBtn));
+      });
+      applyTheme(getData("km_theme_v2", "kedai-kopi"));
+
+
+      /* ===== MODAL TEMA & DATA ===== */
+      const settingsOverlay = document.getElementById("settingsOverlay");
+      function openSettings() {
+        settingsOverlay.classList.add("open");
+        settingsOverlay.setAttribute("aria-hidden", "false");
+      }
+      function closeSettings() {
+        settingsOverlay.classList.remove("open");
+        settingsOverlay.setAttribute("aria-hidden", "true");
+      }
+      document.getElementById("openSettingsBtn").onclick = openSettings;
+      document.getElementById("closeSettingsBtn").onclick = closeSettings;
+      settingsOverlay.addEventListener("click", e => { if (e.target === settingsOverlay) closeSettings(); });
+
+      /* ===== TOGGLE PENGATURAN DURASI POMODORO ===== */
+      const pomoSettingsEl = document.querySelector(".pomo-settings");
+      document.getElementById("togglePomoCfgBtn").onclick = () => {
+        pomoSettingsEl.classList.toggle("open");
+      };
+
+      /* ===== JAM ===== */
+      function updateClock() {
+        const now = new Date();
+        const h = now.getHours();
+        let g = "Selamat malam, Kang Maell";
+        if (h >= 4 && h < 11) g = "Selamat pagi, Kang Maell";
+        else if (h >= 11 && h < 15) g = "Selamat siang, Kang Maell";
+        else if (h >= 15 && h < 18) g = "Selamat sore, Kang Maell";
+        document.getElementById("greetingText").textContent = g;
+        document.getElementById("clockTime").textContent = `${String(h).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        document.getElementById("clockSec").textContent = String(now.getSeconds()).padStart(2, "0");
+        document.getElementById("clockDate").textContent = now.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      /* ===== CUACA + GANTI KOTA ===== */
+      let weatherLoc = getData("km_weather_loc_v1", { name: "Sukoharjo", lat: -7.68, lon: 110.83 });
+      const weatherCityBtn = document.getElementById("weatherCityBtn");
+      const cityEditForm = document.getElementById("cityEditForm");
+      const cityInput = document.getElementById("cityInput");
+
+      function weatherIconFromCode(code) {
+        if (code === 0) return { icon: "☀️", desc: "Cerah" };
+        if (code <= 3) return { icon: "⛅", desc: "Cerah berawan" };
+        if (code <= 48) return { icon: "☁️", desc: "Berawan" };
+        if (code <= 67 || (code >= 80 && code <= 82)) return { icon: "🌧️", desc: "Hujan" };
+        if (code >= 95) return { icon: "⛈️", desc: "Badai petir" };
+        return { icon: "⛅", desc: "Berawan" };
+      }
+
+      async function loadWeather() {
+        weatherCityBtn.textContent = weatherLoc.name;
+        try {
+          const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${weatherLoc.lat}&longitude=${weatherLoc.lon}&current=temperature_2m,relative_humidity_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto&forecast_days=4`);
+          const d = await r.json();
+          const t = Math.round(d.current.temperature_2m);
+          const hum = d.current.relative_humidity_2m;
+          const info = weatherIconFromCode(d.current.weather_code);
+          document.getElementById("weatherIcon").textContent = info.icon;
+          document.getElementById("weatherTemp").textContent = `${t}°`;
+          document.getElementById("weatherDesc").textContent = info.desc;
+          document.getElementById("weatherMeta").textContent = `Lembap ${hum}% • ${weatherLoc.name}`;
+          const fc = document.getElementById("weatherForecast");
+          const days = ["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"];
+          fc.innerHTML = "";
+          for (let i = 1; i <= 3; i++) {
+            const dt = new Date(d.daily.time[i]);
+            const max = Math.round(d.daily.temperature_2m_max[i]);
+            const min = Math.round(d.daily.temperature_2m_min[i]);
+            const dInfo = weatherIconFromCode(d.daily.weather_code[i]);
+            fc.innerHTML += `<div class="fc-box"><div>${days[dt.getDay()]}</div><div>${dInfo.icon}</div><div>${max}°/${min}°</div></div>`;
+          }
+        } catch {
+          document.getElementById("weatherMeta").textContent = "Mode offline";
+        }
+      }
+
+      weatherCityBtn.onclick = () => {
+        cityEditForm.classList.toggle("open");
+        if (cityEditForm.classList.contains("open")) {
+          cityInput.value = weatherLoc.name;
+          cityInput.focus();
+        }
+      };
+
+      cityEditForm.addEventListener("submit", async e => {
+        e.preventDefault();
+        const q = cityInput.value.trim();
+        if (!q) return;
+        document.getElementById("weatherMeta").textContent = "Mencari kota...";
+        try {
+          const gr = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=id`);
+          const gd = await gr.json();
+          if (gd.results && gd.results.length) {
+            const loc = gd.results[0];
+            weatherLoc = { name: loc.name, lat: loc.latitude, lon: loc.longitude };
+            setData("km_weather_loc_v1", weatherLoc);
+            cityEditForm.classList.remove("open");
+            loadWeather();
+          } else {
+            document.getElementById("weatherMeta").textContent = "Kota tidak ditemukan";
+          }
+        } catch {
+          document.getElementById("weatherMeta").textContent = "Gagal mencari kota";
+        }
+      });
+
+      loadWeather();
+      document.getElementById("weatherRefreshBtn").addEventListener("click", loadWeather);
+
+      /* ===== KALENDER & AGENDA PER TANGGAL ===== */
+      let calDate = new Date(); calDate.setDate(1);
+      let selectedDate = todayKey();
+      let agendasByDate = getData("km_agendas_by_date_v1", {});
+
+      // Migrasi data agenda lama bila ada
+      const oldAgendas = getData("km_agendas_v2", null);
+      if (Array.isArray(oldAgendas) && oldAgendas.length && !Object.keys(agendasByDate).length) {
+        agendasByDate[todayKey()] = oldAgendas;
+        setData("km_agendas_by_date_v1", agendasByDate);
+      }
+      if (!agendasByDate[todayKey()]) {
+        agendasByDate[todayKey()] = [{ id: "a1", time: "09:00", text: "Fokus kerja pagi" }];
+      }
+
+      function renderCal() {
+        const y = calDate.getFullYear(), m = calDate.getMonth(), now = new Date();
+        document.getElementById("calMonthLabel").textContent = calDate.toLocaleDateString("id-ID", { month: "short", year: "numeric" });
+        const g = document.getElementById("calGrid"); g.innerHTML = "";
+        ["Sn", "Sl", "Rb", "Km", "Jm", "Sb", "Mg"].forEach(w => { g.innerHTML += `<div class="cal-wk">${w}</div>`; });
+        const first = (new Date(y, m, 1).getDay() + 6) % 7;
+        const dim = new Date(y, m + 1, 0).getDate();
+        const prev = new Date(y, m, 0).getDate();
+        for (let i = first - 1; i >= 0; i--) g.innerHTML += `<div class="cal-day muted">${prev - i}</div>`;
+        for (let d = 1; d <= dim; d++) {
+          const dt = new Date(y, m, d);
+          const key = dateKey(dt);
+          const isT = d === now.getDate() && m === now.getMonth() && y === now.getFullYear();
+          const isSel = key === selectedDate;
+          const hasAgenda = Array.isArray(agendasByDate[key]) && agendasByDate[key].length > 0;
+          const cell = document.createElement("div");
+          cell.className = `cal-day${isT ? " today" : ""}${isSel ? " selected" : ""}${hasAgenda ? " has-dot" : ""}`;
+          cell.textContent = d;
+          cell.onclick = () => { selectedDate = key; renderCal(); renderAgendas(); };
+          g.appendChild(cell);
+        }
+      }
+
+      function formatShortDate(key) {
+        if (key === todayKey()) return "Hari ini";
+        const [y, m, d] = key.split("-").map(Number);
+        return new Date(y, m - 1, d).toLocaleDateString("id-ID", { day: "numeric", month: "short" });
+      }
+
+      function renderAgendas() {
+        document.getElementById("agendaDateLabel").textContent = formatShortDate(selectedDate);
+        const list = document.getElementById("agendaList"); list.innerHTML = "";
+        const items = agendasByDate[selectedDate] || [];
+        if (!items.length) {
+          list.innerHTML = `<div class="muted" style="padding:4px 2px;">Belum ada agenda</div>`;
+          return;
+        }
+        items.forEach(a => {
+          const row = document.createElement("div"); row.className = "agenda-item";
+          row.innerHTML = `<span><span class="agenda-time">${a.time}</span>${a.text}</span>`;
+          const del = document.createElement("button"); del.className = "btn"; del.style.padding = "1px 5px"; del.textContent = "×";
+          del.onclick = () => {
+            agendasByDate[selectedDate] = items.filter(x => x.id !== a.id);
+            setData("km_agendas_by_date_v1", agendasByDate);
+            renderCal(); renderAgendas();
+          };
+          row.appendChild(del); list.appendChild(row);
+        });
+      }
+
+      document.getElementById("calPrev").onclick = () => { calDate.setMonth(calDate.getMonth() - 1); renderCal(); };
+      document.getElementById("calNext").onclick = () => { calDate.setMonth(calDate.getMonth() + 1); renderCal(); };
+      const agendaOverlay = document.getElementById("agendaOverlay");
+      const agendaModalDate = document.getElementById("agendaModalDate");
+      const agendaModalTime = document.getElementById("agendaModalTime");
+      const agendaModalText = document.getElementById("agendaModalText");
+
+      function openAgendaModal() {
+        agendaModalDate.value = selectedDate;
+        agendaModalTime.value = "09:00";
+        agendaModalText.value = "";
+        agendaOverlay.classList.add("open");
+        agendaOverlay.setAttribute("aria-hidden", "false");
+        setTimeout(() => agendaModalText.focus(), 120);
+      }
+      function closeAgendaModal() {
+        agendaOverlay.classList.remove("open");
+        agendaOverlay.setAttribute("aria-hidden", "true");
+      }
+      document.getElementById("openAgendaModalBtn").onclick = openAgendaModal;
+      document.getElementById("closeAgendaModalBtn").onclick = closeAgendaModal;
+      document.getElementById("cancelAgendaModalBtn").onclick = closeAgendaModal;
+      agendaOverlay.addEventListener("click", e => { if (e.target === agendaOverlay) closeAgendaModal(); });
+
+      document.getElementById("agendaModalForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const dt = agendaModalDate.value || selectedDate;
+        const t = agendaModalTime.value.trim() || "09:00";
+        const tx = agendaModalText.value.trim();
+        if (!tx) return;
+        if (!agendasByDate[dt]) agendasByDate[dt] = [];
+        agendasByDate[dt].push({ id: String(Date.now()), time: t, text: tx });
+        selectedDate = dt;
+        setData("km_agendas_by_date_v1", agendasByDate);
+        renderCal(); renderAgendas();
+        closeAgendaModal();
+      });
+      renderCal(); renderAgendas();
+
+      /* ===== TO-DO ===== */
+      let todos = getData("km_todos_v2", [
+        { id: "t1", text: "Selesaikan desain layout", done: false },
+        { id: "t2", text: "Baca materi harian", done: false }
+      ]);
+      let filter = "active";
+      function renderTodos() {
+        const list = document.getElementById("todoList"); list.innerHTML = "";
+        document.getElementById("todoActiveCount").textContent = `${todos.filter(x => !x.done).length} aktif`;
+        const shown = todos.filter(x => filter === "all" ? true : filter === "done" ? x.done : !x.done);
+        shown.forEach(item => {
+          const r = document.createElement("div"); r.className = `todo-item${item.done ? " done" : ""}`;
+          const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = item.done;
+          cb.onchange = () => { item.done = cb.checked; setData("km_todos_v2", todos); renderTodos(); };
+          const sp = document.createElement("span"); sp.textContent = item.text;
+          const del = document.createElement("button"); del.className = "btn"; del.style.padding = "1px 5px"; del.textContent = "×";
+          del.onclick = () => { todos = todos.filter(x => x.id !== item.id); setData("km_todos_v2", todos); renderTodos(); };
+          r.append(cb, sp, del); list.appendChild(r);
+        });
+      }
+      document.querySelectorAll("[data-filter]").forEach(btn => {
+        btn.onclick = () => {
+          filter = btn.dataset.filter;
+          document.querySelectorAll("[data-filter]").forEach(b => b.classList.toggle("active", b === btn));
+          renderTodos();
+        };
+      });
+      document.getElementById("todoForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const inp = document.getElementById("todoInput");
+        const v = inp.value.trim(); if (!v) return;
+        todos.unshift({ id: String(Date.now()), text: v, done: false });
+        inp.value = ""; setData("km_todos_v2", todos); renderTodos();
+      });
+      renderTodos();
+
+
+      /* ===== CATATAN (LIST + OVERLAY INPUT) ===== */
+      let notes = getData("km_notes_v2", [
+        { id: "n1", text: "Ide konten hari ini" },
+        { id: "n2", text: "Beli kopi susu" }
+      ]);
+      const noteOverlay = document.getElementById("noteOverlay");
+      const noteModalText = document.getElementById("noteModalText");
+
+      function renderNotes() {
+        const list = document.getElementById("notesList");
+        list.innerHTML = "";
+        if (!notes.length) {
+          list.innerHTML = `<div class="muted" style="padding:4px 2px;">Belum ada catatan</div>`;
+          return;
+        }
+        notes.forEach((n, idx) => {
+          const box = document.createElement("div");
+          box.className = `note-preview c${idx % 3}`;
+          const tx = document.createElement("div");
+          tx.textContent = n.text;
+          const foot = document.createElement("div");
+          foot.className = "note-preview-foot";
+          const del = document.createElement("button");
+          del.className = "note-preview-del";
+          del.textContent = "Hapus";
+          del.onclick = (e) => {
+            e.stopPropagation();
+            notes = notes.filter(x => x.id !== n.id);
+            setData("km_notes_v2", notes);
+            renderNotes();
+          };
+          foot.appendChild(del);
+          box.append(tx, foot);
+          list.appendChild(box);
+        });
+      }
+      function openNoteModal() {
+        noteModalText.value = "";
+        noteOverlay.classList.add("open");
+        noteOverlay.setAttribute("aria-hidden", "false");
+        setTimeout(() => noteModalText.focus(), 120);
+      }
+      function closeNoteModal() {
+        noteOverlay.classList.remove("open");
+        noteOverlay.setAttribute("aria-hidden", "true");
+      }
+      document.getElementById("openNoteModalBtn").onclick = openNoteModal;
+      document.getElementById("closeNoteModalBtn").onclick = closeNoteModal;
+      document.getElementById("cancelNoteModalBtn").onclick = closeNoteModal;
+      noteOverlay.addEventListener("click", e => { if (e.target === noteOverlay) closeNoteModal(); });
+
+      document.getElementById("noteModalForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const tx = noteModalText.value.trim();
+        if (!tx) return;
+        notes.unshift({ id: String(Date.now()), text: tx });
+        setData("km_notes_v2", notes);
+        renderNotes();
+        closeNoteModal();
+      });
+      renderNotes();
+
+      /* ===== JURNAL 2 HALAMAN (DI DALAM DASHBOARD + AUTO-SAVE) ===== */
+      let journals = getData("km_journals_v2", {});
+      let activeDate = todayKey(), activeSlotId = null, saveTimer = null;
+      const overlay = document.getElementById("journalOverlay");
+      const saveStatus = document.getElementById("journalSaveStatus");
+
+      function ensureSlots(k) {
+        if (!Array.isArray(journals[k]) || !journals[k].length) {
+          journals[k] = [{ id: `s_${Date.now()}`, title: "Catatan 1", body: "" }];
+        }
+        return journals[k];
+      }
+      function updateJournalMeta() {
+        const total = Object.values(journals).reduce((a, arr) => a + (Array.isArray(arr) ? arr.length : 0), 0);
+        document.getElementById("journalCountLabel").textContent = `${total} lembar catatan`;
+      }
+      function renderJournal() {
+        document.getElementById("journalDateInput").value = activeDate;
+        const slots = ensureSlots(activeDate);
+        if (!slots.some(s => s.id === activeSlotId)) activeSlotId = slots[0].id;
+        const sl = document.getElementById("slotList"); sl.innerHTML = "";
+        slots.forEach(s => {
+          const el = document.createElement("div"); el.className = `slot-item${s.id === activeSlotId ? " active" : ""}`;
+          el.textContent = s.title || "Tanpa judul";
+          el.onclick = () => { activeSlotId = s.id; renderJournal(); };
+          sl.appendChild(el);
+        });
+        const cur = slots.find(s => s.id === activeSlotId);
+        document.getElementById("slotTitleInput").value = cur.title;
+        document.getElementById("slotBodyInput").value = cur.body;
+        saveStatus.textContent = "Tersimpan";
+        updateJournalMeta();
+      }
+      function openJournal() {
+        overlay.classList.add("open");
+        overlay.setAttribute("aria-hidden", "false");
+        renderJournal();
+      }
+      function closeJournal() {
+        overlay.classList.remove("open");
+        overlay.setAttribute("aria-hidden", "true");
+      }
+      document.getElementById("openJournalBtn").onclick = openJournal;
+      document.getElementById("closeJournalBtn").onclick = closeJournal;
+      overlay.addEventListener("click", e => { if (e.target === overlay) closeJournal(); });
+      window.addEventListener("keydown", e => { if (e.key === "Escape") { closeJournal(); closeAgendaModal(); closeNoteModal(); closeSettings(); } });
+      document.getElementById("journalDateInput").onchange = e => { activeDate = e.target.value || todayKey(); activeSlotId = null; renderJournal(); };
+      document.getElementById("addSlotBtn").onclick = () => {
+        const slots = ensureSlots(activeDate);
+        const ns = { id: `s_${Date.now()}`, title: `Catatan ${slots.length + 1}`, body: "" };
+        slots.push(ns); activeSlotId = ns.id; setData("km_journals_v2", journals); renderJournal();
+      };
+      function saveSlot() {
+        const slots = ensureSlots(activeDate), cur = slots.find(s => s.id === activeSlotId);
+        if (!cur) return;
+        saveStatus.textContent = "Menyimpan...";
+        cur.title = document.getElementById("slotTitleInput").value;
+        cur.body = document.getElementById("slotBodyInput").value;
+        setData("km_journals_v2", journals);
+        const ab = document.querySelector(".slot-item.active"); if (ab) ab.textContent = cur.title || "Tanpa judul";
+        updateJournalMeta();
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => { saveStatus.textContent = "Tersimpan"; }, 350);
+      }
+      document.getElementById("slotTitleInput").oninput = saveSlot;
+      document.getElementById("slotBodyInput").oninput = saveSlot;
+      document.getElementById("deleteSlotBtn").onclick = () => {
+        const slots = ensureSlots(activeDate);
+        if (slots.length <= 1) { slots[0].title = "Catatan 1"; slots[0].body = ""; }
+        else { journals[activeDate] = slots.filter(s => s.id !== activeSlotId); activeSlotId = journals[activeDate][0].id; }
+        setData("km_journals_v2", journals); renderJournal();
+      };
+      updateJournalMeta();
+
+      /* ===== POMODORO (SVG RING + DURASI KUSTOM) ===== */
+      const CIRC = 2 * Math.PI * 64;
+      let pCfg = getData("km_pomo_cfg_v1", { focus: 25, brk: 5 });
+      let pPhase = "focus", pTotal = pCfg.focus * 60, pSec = pCfg.focus * 60, pTimer = null;
+      let pStats = getData("km_pomo_stats_v2", { sessions: 0, minutes: 0 });
+      const pomoFocusInput = document.getElementById("pomoFocusInput");
+      const pomoBreakInput = document.getElementById("pomoBreakInput");
+      pomoFocusInput.value = pCfg.focus;
+      pomoBreakInput.value = pCfg.brk;
+
+      function renderPomo() {
+        document.getElementById("pomoDisplay").textContent = `${String(Math.floor(pSec / 60)).padStart(2, "0")}:${String(pSec % 60).padStart(2, "0")}`;
+        document.getElementById("pomoPhaseLabel").textContent = pPhase === "focus" ? "Fokus" : "Istirahat";
+        document.getElementById("pomoStatusText").textContent = pTimer ? "Berjalan" : "Siap";
+        document.getElementById("pomoStartBtn").textContent = pTimer ? "⏸ Jeda" : "▶ Mulai";
+        document.getElementById("pomoRing").style.strokeDashoffset = CIRC * (1 - pSec / pTotal);
+        document.getElementById("pomoSessions").textContent = pStats.sessions;
+        document.getElementById("pomoMinutes").textContent = pStats.minutes;
+      }
+      function resetPomo() {
+        clearInterval(pTimer); pTimer = null;
+        pTotal = (pPhase === "focus" ? pCfg.focus : pCfg.brk) * 60;
+        pSec = pTotal;
+        renderPomo();
+      }
+      document.getElementById("pomoApplyBtn").onclick = () => {
+        const f = Math.max(1, Math.min(120, Number(pomoFocusInput.value) || 25));
+        const b = Math.max(1, Math.min(60, Number(pomoBreakInput.value) || 5));
+        pCfg = { focus: f, brk: b };
+        pomoFocusInput.value = f;
+        pomoBreakInput.value = b;
+        setData("km_pomo_cfg_v1", pCfg);
+        resetPomo();
+      };
+      document.getElementById("pomoStartBtn").onclick = () => {
+        if (pTimer) { clearInterval(pTimer); pTimer = null; renderPomo(); return; }
+        pTimer = setInterval(() => {
+          pSec--;
+          if (pSec <= 0) {
+            if (pPhase === "focus") { pStats.sessions++; pStats.minutes += pCfg.focus; setData("km_pomo_stats_v2", pStats); }
+            pPhase = pPhase === "focus" ? "break" : "focus";
+            resetPomo();
+          } else renderPomo();
+        }, 1000);
+        renderPomo();
+      };
+      document.getElementById("pomoResetBtn").onclick = resetPomo;
+      document.getElementById("pomoSkipBtn").onclick = () => { pPhase = pPhase === "focus" ? "break" : "focus"; resetPomo(); };
+      renderPomo();
+
+      /* ===== MUROTTAL (DINAMIS: LOKAL, URL STREAM & NOW PLAYING) ===== */
+      const audioEl = document.getElementById("audioEl");
+      const vinyl = document.getElementById("vinylDisc");
+      const playBtn = document.getElementById("playBtn");
+      const trackTitle = document.getElementById("trackTitle");
+      const trackSub = document.getElementById("trackSub");
+      let externalActive = false;
+
+      function setNowPlaying(title, sub) {
+        const cleanTitle = (title || "Belum ada audio").trim();
+        trackTitle.textContent = cleanTitle;
+        trackTitle.title = cleanTitle;
+        trackSub.textContent = sub || "Siap diputar";
+      }
+
+      window.livelyCurrentTrack = function (data) {
+        try {
+          const info = typeof data === "string" ? JSON.parse(data) : data;
+          if (!info || !info.Title) {
+            externalActive = false;
+            if (!audioEl.src) {
+              setNowPlaying("Belum ada audio", "Lokal / Link Stream");
+              vinyl.classList.remove("spinning");
+            }
+            return;
+          }
+          externalActive = true;
+          const artist = info.Artist ? ` • ${info.Artist}` : "";
+          const app = info.AppName ? info.AppName : "Media Sistem";
+          setNowPlaying(info.Title, `${app}${artist}`);
+          vinyl.classList.add("spinning");
+          playBtn.textContent = "⏸";
+        } catch {}
+      };
+
+      document.getElementById("pickAudioBtn").onclick = () => document.getElementById("audioFileInput").click();
+      document.getElementById("audioFileInput").onchange = e => {
+        const f = e.target.files[0]; if (!f) return;
+        externalActive = false;
+        audioEl.src = URL.createObjectURL(f);
+        const name = f.name.replace(/\.[^/.]+$/, "");
+        setNowPlaying(name, "Audio lokal • siap diputar");
+        playBtn.textContent = "▶";
+        vinyl.classList.remove("spinning");
+      };
+
+      const modeAudioBtn = document.getElementById("modeAudioBtn");
+      const modeWebBtn = document.getElementById("modeWebBtn");
+      const audioView = document.getElementById("murottalAudioView");
+      const webView = document.getElementById("murottalWebView");
+      const webFrame = document.getElementById("webPlayerFrame");
+      const volSlider = document.getElementById("volSlider");
+
+      function setMurottalMode(mode) {
+        const isWeb = mode === "web";
+        modeAudioBtn.classList.toggle("active", !isWeb);
+        modeWebBtn.classList.toggle("active", isWeb);
+        audioView.classList.toggle("hidden", isWeb);
+        webView.classList.toggle("active", isWeb);
+        volSlider.style.display = isWeb ? "none" : "block";
+        setData("km_murottal_mode_v1", mode);
+      }
+
+      modeAudioBtn.onclick = () => setMurottalMode("audio");
+      modeWebBtn.onclick = () => {
+        setMurottalMode("web");
+        if (!webFrame.src) {
+          const savedWeb = getData("km_murottal_web_url_v1", "https://player.radioislam.or.id/radio/RadioDurusIslamiyah");
+          webFrame.src = savedWeb;
+          document.getElementById("streamUrlInput").value = savedWeb;
+        }
+      };
+
+      function isDirectAudioUrl(url) {
+        return /\.(mp3|ogg|m4a|aac|wav|flac|opus)(\?.*)?$/i.test(url);
+      }
+
+      // Muat ulang URL web terakhir jika sebelumnya dalam mode Web
+      const savedMode = getData("km_murottal_mode_v1", "audio");
+      const savedWebUrl = getData("km_murottal_web_url_v1", "");
+      if (savedMode === "web" && savedWebUrl) {
+        webFrame.src = savedWebUrl;
+        document.getElementById("streamUrlInput").value = savedWebUrl;
+        setMurottalMode("web");
+      }
+
+      document.getElementById("streamForm").addEventListener("submit", async e => {
+        e.preventDefault();
+        const url = document.getElementById("streamUrlInput").value.trim();
+        if (!url) return;
+        externalActive = false;
+
+        if (!isDirectAudioUrl(url)) {
+          // Halaman web pemutar (seperti player.radioislam.or.id) -> buka di tab Web (iframe)
+          audioEl.pause();
+          vinyl.classList.remove("spinning");
+          playBtn.textContent = "▶";
+          webFrame.src = url;
+          setData("km_murottal_web_url_v1", url);
+          setMurottalMode("web");
+          return;
+        }
+
+        // Direct link audio (.mp3/.ogg/.m4a/.aac/dll.) -> putar di tab Audio
+        setMurottalMode("audio");
+        audioEl.src = url;
+        let label = "Audio Stream";
+        try {
+          const u = new URL(url);
+          const part = u.pathname.split("/").filter(Boolean).pop();
+          if (part) label = decodeURIComponent(part).replace(/\.[^/.]+$/, "");
+        } catch {}
+        setNowPlaying(label, "Memuat stream...");
+        try {
+          await audioEl.play();
+          playBtn.textContent = "⏸";
+          vinyl.classList.add("spinning");
+          setNowPlaying(label, "Sedang memutar stream");
+        } catch {
+          playBtn.textContent = "▶";
+          vinyl.classList.remove("spinning");
+          setNowPlaying(label, "Gagal / bukan link audio langsung");
+        }
+      });
+
+      playBtn.onclick = async () => {
+        if (!audioEl.src && !externalActive) {
+          document.getElementById("audioFileInput").click();
+          return;
+        }
+        if (externalActive && !audioEl.src) {
+          setNowPlaying(trackTitle.textContent, "Kontrol langsung dari aplikasi");
+          return;
+        }
+        if (audioEl.paused) {
+          try {
+            await audioEl.play();
+            playBtn.textContent = "⏸";
+            vinyl.classList.add("spinning");
+            trackSub.textContent = "Sedang diputar";
+          } catch {
+            trackSub.textContent = "Autoplay diblokir";
+          }
+        } else {
+          audioEl.pause();
+          playBtn.textContent = "▶";
+          vinyl.classList.remove("spinning");
+          trackSub.textContent = "Dijeda";
+        }
+      };
+
+      audioEl.addEventListener("ended", () => {
+        if (!audioEl.loop) {
+          playBtn.textContent = "▶";
+          vinyl.classList.remove("spinning");
+          trackSub.textContent = "Selesai diputar";
+        }
+      });
+
+      audioEl.addEventListener("error", () => {
+        if (audioEl.src) {
+          playBtn.textContent = "▶";
+          vinyl.classList.remove("spinning");
+          trackSub.textContent = "Format tidak didukung";
+        }
+      });
+
+
+      /* ===== BACKUP & RESTORE (EXPORT / IMPORT JSON) ===== */
+      const BACKUP_KEYS = [
+        "km_theme_v2",
+        "km_weather_loc_v1",
+        "km_agendas_by_date_v1",
+        "km_todos_v2",
+        "km_notes_v2",
+        "km_journals_v2",
+        "km_pomo_cfg_v1",
+        "km_pomo_stats_v2",
+        "km_murottal_mode_v1",
+        "km_murottal_web_url_v1"
+      ];
+
+      const backupJsonArea = document.getElementById("backupJsonArea");
+      const backupFeedback = document.getElementById("backupFeedback");
+      const storageStatusBadge = document.getElementById("storageStatusBadge");
+
+      function updateStorageBadge() {
+        if (!storageStatusBadge) return;
+        if (lsAvailable) {
+          storageStatusBadge.textContent = "Otomatis Aktif";
+          storageStatusBadge.style.color = "#2d704d";
+        } else {
+          storageStatusBadge.textContent = "Dibatasi Browser";
+          storageStatusBadge.style.color = "#b84a39";
+        }
+      }
+      updateStorageBadge();
+
+      function showFeedback(msg, isError = false) {
+        if (!backupFeedback) return;
+        backupFeedback.textContent = msg;
+        backupFeedback.style.color = isError ? "#b84a39" : "#2d704d";
+        setTimeout(() => {
+          if (backupFeedback.textContent === msg) backupFeedback.textContent = "";
+        }, 4000);
+      }
+
+      function buildBackupPayload() {
+        const payload = {
+          app: "Workspace Kang Maell",
+          version: "2.18",
+          exportedAt: new Date().toISOString(),
+          data: {}
+        };
+        BACKUP_KEYS.forEach(k => {
+          const val = getData(k, undefined);
+          if (val !== undefined) payload.data[k] = val;
+        });
+        return JSON.stringify(payload, null, 2);
+      }
+
+      function applyAllData(data) {
+        if (!data || typeof data !== "object") return false;
+        Object.keys(data).forEach(k => {
+          if (k.startsWith("km_")) setData(k, data[k]);
+        });
+        if (data.km_theme_v2) applyTheme(data.km_theme_v2);
+        if (data.km_weather_loc_v1) {
+          weatherLoc = data.km_weather_loc_v1;
+          loadWeather();
+        }
+        if (data.km_agendas_by_date_v1) {
+          agendasByDate = data.km_agendas_by_date_v1;
+          renderCal();
+          renderAgendas();
+        }
+        if (data.km_todos_v2) {
+          todos = data.km_todos_v2;
+          renderTodos();
+        }
+        if (data.km_notes_v2) {
+          notes = data.km_notes_v2;
+          renderNotes();
+        }
+        if (data.km_journals_v2) {
+          journals = data.km_journals_v2;
+          updateJournalMeta();
+          if (overlay.classList.contains("open")) renderJournal();
+        }
+        if (data.km_pomo_cfg_v1) {
+          pCfg = data.km_pomo_cfg_v1;
+          pomoFocusInput.value = pCfg.focus;
+          pomoBreakInput.value = pCfg.brk;
+          resetPomo();
+        }
+        if (data.km_pomo_stats_v2) {
+          pStats = data.km_pomo_stats_v2;
+          renderPomo();
+        }
+        if (data.km_murottal_web_url_v1) {
+          webFrame.src = data.km_murottal_web_url_v1;
+          document.getElementById("streamUrlInput").value = data.km_murottal_web_url_v1;
+        }
+        if (data.km_murottal_mode_v1) {
+          setMurottalMode(data.km_murottal_mode_v1);
+        }
+        return true;
+      }
+
+      // Sinkronisasi awal dari IndexedDB jika localStorage sempat kosong di WebView2
+      openIDB().then((db) => {
+        if (!db) return;
+        try {
+          const tx = db.transaction(IDB_STORE, "readonly");
+          const store = tx.objectStore(IDB_STORE);
+          const restored = {};
+          let pending = BACKUP_KEYS.length;
+          BACKUP_KEYS.forEach((k) => {
+            const req = store.get(k);
+            req.onsuccess = () => {
+              if (req.result !== undefined && (!lsAvailable || localStorage.getItem(k) === null)) {
+                restored[k] = req.result;
+              }
+              pending--;
+              if (pending === 0 && Object.keys(restored).length > 0) {
+                applyAllData(restored);
+              }
+            };
+            req.onerror = () => { pending--; };
+          });
+        } catch {}
+      });
+
+      document.getElementById("backupDataBtn").addEventListener("click", () => {
+        const jsonStr = buildBackupPayload();
+        backupJsonArea.value = jsonStr;
+        try {
+          const blob = new Blob([jsonStr], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `backup-wallpaper-${todayKey()}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showFeedback("Unduhan dimulai. Kode juga ditampilkan di kotak.");
+        } catch {
+          showFeedback("Unduhan diblokir. Silakan klik 'Salin Kode'.", true);
+        }
+      });
+
+      document.getElementById("showBackupCodeBtn").addEventListener("click", () => {
+        backupJsonArea.value = buildBackupPayload();
+        backupJsonArea.focus();
+        backupJsonArea.select();
+        showFeedback("Kode backup siap disalin.");
+      });
+
+      document.getElementById("copyBackupCodeBtn").addEventListener("click", async () => {
+        if (!backupJsonArea.value.trim()) {
+          backupJsonArea.value = buildBackupPayload();
+        }
+        try {
+          await navigator.clipboard.writeText(backupJsonArea.value);
+          showFeedback("Kode backup berhasil disalin ke clipboard!");
+        } catch {
+          backupJsonArea.focus();
+          backupJsonArea.select();
+          document.execCommand("copy");
+          showFeedback("Kode dipilih & disalin (Ctrl+C jika perlu).");
+        }
+      });
+
+      document.getElementById("applyBackupCodeBtn").addEventListener("click", () => {
+        const raw = backupJsonArea.value.trim();
+        if (!raw) {
+          showFeedback("Tempel kode backup JSON terlebih dahulu.", true);
+          return;
+        }
+        try {
+          const parsed = JSON.parse(raw);
+          const data = parsed && parsed.data ? parsed.data : parsed;
+          if (!applyAllData(data)) throw new Error("Invalid");
+          showFeedback("Semua data berhasil dipulihkan!");
+        } catch {
+          showFeedback("Kode JSON tidak valid atau terpotong.", true);
+        }
+      });
+
+      const restoreFileInput = document.getElementById("restoreFileInput");
+      document.getElementById("restoreDataBtn").addEventListener("click", () => {
+        restoreFileInput.value = "";
+        restoreFileInput.click();
+      });
+
+      restoreFileInput.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            const data = parsed && parsed.data ? parsed.data : parsed;
+            if (!applyAllData(data)) throw new Error("Format tidak valid");
+            backupJsonArea.value = reader.result;
+            showFeedback("Data dari file berhasil dipulihkan!");
+          } catch {
+            showFeedback("File backup tidak valid atau rusak.", true);
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("loopBtn").onclick = e => {
+        audioEl.loop = !audioEl.loop;
+        e.currentTarget.classList.toggle("btn-accent", audioEl.loop);
+      };
+      document.getElementById("volSlider").oninput = e => { audioEl.volume = Number(e.target.value); };
+    });
+  </script>
+</body>
+</html>
